@@ -1,0 +1,46 @@
+export const words = [
+
+  { "de": "die Heimat", "en": "homeland", "type": "noun" },
+  { "de": "der Kontakt", "en": "contact", "type": "noun" },
+  { "de": "der Verwandte", "en": "relative", "type": "noun" },
+  { "de": "die Verwandte", "en": "relative", "type": "noun" },
+  { "de": "der Enkel", "en": "grandson", "type": "noun" },
+  { "de": "die Enkelin", "en": "granddaughter", "type": "noun" },
+
+  { "de": "anders", "en": "different", "type": "adjective" },
+  { "de": "verwandt", "en": "related", "type": "adjective" },
+  { "de": "ledig", "en": "single", "type": "adjective" },
+  { "de": "getrennt", "en": "separated", "type": "adjective" },
+  { "de": "geschieden", "en": "divorced", "type": "adjective" },
+  { "de": "hübsch", "en": "pretty", "type": "adjective" },
+  { "de": "hässlich", "en": "ugly", "type": "adjective" },
+  { "de": "blond", "en": "blond", "type": "adjective" },
+  { "de": "dunkel", "en": "dark", "type": "adjective" },
+  { "de": "toll", "en": "great", "type": "adjective" },
+  { "de": "freundlich", "en": "friendly", "type": "adjective" },
+  { "de": "unfreundlich", "en": "unfriendly", "type": "adjective" },
+  { "de": "höflich", "en": "polite", "type": "adjective" },
+  { "de": "unhöflich", "en": "impolite", "type": "adjective" },
+  { "de": "sympathisch", "en": "likeable", "type": "adjective" },
+  { "de": "unsympathisch", "en": "unlikeable", "type": "adjective" },
+  { "de": "fleißig", "en": "hardworking", "type": "adjective" },
+  { "de": "faul", "en": "lazy", "type": "adjective" },
+  { "de": "intelligent", "en": "intelligent", "type": "adjective" },
+  { "de": "dumm", "en": "stupid", "type": "adjective" },
+  { "de": "neugierig", "en": "curious", "type": "adjective" },
+  { "de": "nett", "en": "nice", "type": "adjective" },
+  { "de": "traurig", "en": "sad", "type": "adjective" },
+  { "de": "froh", "en": "happy", "type": "adjective" },
+  { "de": "nervös", "en": "nervous", "type": "adjective" },
+  { "de": "ruhig", "en": "calm", "type": "adjective" },
+
+  { "de": "getrennt leben", "en": "to live separately", "type": "verb" },
+  { "de": "zusammenleben", "en": "to live together", "type": "verb" },
+  { "de": "aussehen", "en": "to look / appear", "type": "verb" },
+  { "de": "sich fühlen", "en": "to feel", "type": "verb" },
+  { "de": "weinen", "en": "to cry", "type": "verb" },
+  { "de": "verlassen", "en": "to leave", "type": "verb" },
+
+  { "de": "anders", "en": "differently", "type": "adverb" }
+
+];

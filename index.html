@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Vocabulary Practice</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .card {
+      transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card.flipped #card-text,
+    .card.flipped #example,
+    .card.flipped #card-input {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white">
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <header class="mb-8 sm:mb-10">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+        German Vocabulary Practice
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-white/70">
+        Select a chapter, choose a word type, then click the card to flip.
+      </p>
+    </header>
+
+    <div
+      class="rounded-2xl border border-white/10 bg-white/5 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl p-4 sm:p-6">
+
+      <!-- Hidden native selects (kept for your existing main.js) -->
+      <select id="category-select" class="hidden">
+        <option value="words-1.js">1-Miteinander Sprechen</option>
+        <option value="words-2.js">2-Familie,Eigenschaften</option>
+        <option value="words-3.js">3-Körper und Gesundheit</option>
+        <option value="words-4.js">4-Wohnen</option>
+        <option value="words-5.js">5-Zu Hause</option>
+        <option value="words-6.js">6-Auto und Verkehr</option>
+        <option value="words-7.js">7-Einkaufen</option>
+        <option value="words-8.js">8-Wirtschaft und Politik</option>
+        <option value="words-9.js">9-Beruf und Ausbildung</option>
+      </select>
+
+      <select id="type-select" class="hidden">
+        <option value="all">All</option>
+        <option value="noun">Nouns</option>
+        <option value="verb">Verbs</option>
+        <option value="adjective">Adjectives</option>
+      </select>
+
+      <!-- Controls -->
+      <div class="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:flex-wrap">
+          <!-- Custom Chapter -->
+          <div class="w-full sm:w-[360px]">
+            <label class="text-xs uppercase tracking-wider text-white/70">Chapter</label>
+
+            <div class="relative mt-2" data-select="category">
+              <button type="button"
+                class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-left text-sm text-white shadow-sm outline-none transition hover:bg-white/15 focus:bg-white/15"
+                aria-haspopup="listbox" aria-expanded="false">
+                <span class="truncate" data-select-label></span>
+              </button>
+
+              <div
+                class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white/70">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+                  <path fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                    clip-rule="evenodd" />
+                </svg>
+              </div>
+
+              <div data-select-menu
+                class="absolute left-0 right-0 z-50 mt-2 hidden overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                <div class="p-2">
+                  <input data-select-search type="text" placeholder="Search..."
+                    class="w-full rounded-xl border border-white/10 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:bg-white/15" />
+                </div>
+                <ul data-select-list role="listbox"
+                  class="max-h-64 overflow-auto px-2 pb-2">
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Type -->
+          <div class="w-full sm:w-[220px]">
+            <label class="text-xs uppercase tracking-wider text-white/70">Type</label>
+
+            <div class="relative mt-2" data-select="type">
+              <button type="button"
+                class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-left text-sm text-white shadow-sm outline-none transition hover:bg-white/15 focus:bg-white/15"
+                aria-haspopup="listbox" aria-expanded="false">
+                <span class="truncate" data-select-label></span>
+              </button>
+
+              <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white/70">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+                  <path fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                    clip-rule="evenodd" />
+                </svg>
+              </div>
+
+              <div data-select-menu
+                class="absolute left-0 right-0 z-50 mt-2 hidden overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                <ul data-select-list role="listbox" class="max-h-64 overflow-auto p-2"></ul>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleMode()"
+            class="mt-0 sm:mt-7 inline-flex w-full sm:w-auto items-center justify-center rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-medium shadow-lg shadow-indigo-500/20 transition hover:brightness-110 active:brightness-95">
+            Switch Mode
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button onclick="previousCard()"
+            class="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm shadow-sm transition hover:bg-white/15 active:bg-white/20">
+            ⬅
+          </button>
+
+          <button onclick="nextCard()"
+            class="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm shadow-sm transition hover:bg-white/15 active:bg-white/20">
+            ➡
+          </button>
+
+          <button onclick="playSound()"
+            class="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm shadow-sm transition hover:bg-white/15 active:bg-white/20">
+            🔊 Play
+          </button>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="mt-8 sm:mt-10 flex justify-center">
+        <div
+          class="card w-full max-w-md cursor-pointer rounded-3xl border border-white/10 bg-gradient-to-b from-white/15 to-white/5 p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.40)] hover:shadow-[0_40px_120px_rgba(0,0,0,0.50)]"
+          onclick="flipCard()">
+
+          <div id="card-text" class="text-center text-3xl sm:text-4xl font-semibold tracking-tight"></div>
+
+          <div id="card-input" style="display:none;" class="mt-5">
+            <input type="text" id="user-answer" placeholder="Write German translation"
+              class="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none transition focus:border-white/20 focus:bg-white/15" />
+            <div id="feedback" class="mt-2 text-sm font-medium"></div>
+          </div>
+
+          <div id="example" class="mt-5 text-center text-sm sm:text-base text-white/75"></div>
+
+          <div class="mt-6 flex items-center justify-center gap-2 text-xs text-white/50">
+            <span class="h-1.5 w-1.5 rounded-full bg-white/40"></span>
+            <span>Click card to flip</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-white/40"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom select script (keeps your existing main.js working by dispatching "change" on hidden selects) -->
+  <script>
+    function buildCustomSelect(wrapper, nativeSelect, { searchable }) {
+      const btn = wrapper.querySelector("button");
+      const label = wrapper.querySelector("[data-select-label]");
+      const menu = wrapper.querySelector("[data-select-menu]");
+      const list = wrapper.querySelector("[data-select-list]");
+      const search = wrapper.querySelector("[data-select-search]");
+
+      const close = () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      };
+
+      const open = () => {
+        menu.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        if (searchable && search) {
+          search.value = "";
+          renderOptions("");
+          setTimeout(() => search.focus(), 0);
+        }
+      };
+
+      const toggle = () => (menu.classList.contains("hidden") ? open() : close());
+
+      const setValue = (value) => {
+        nativeSelect.value = value;
+        label.textContent = nativeSelect.options[nativeSelect.selectedIndex]?.textContent || "";
+        nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        close();
+      };
+
+      const renderOptions = (q) => {
+        const query = (q || "").toLowerCase();
+        list.innerHTML = "";
+
+        const options = Array.from(nativeSelect.options)
+          .filter(o => o.value && o.textContent)
+          .filter(o => !query || o.textContent.toLowerCase().includes(query));
+
+        options.forEach((opt) => {
+          const isActive = opt.value === nativeSelect.value;
+
+          const li = document.createElement("li");
+          li.role = "option";
+          li.tabIndex = -1;
+          li.dataset.value = opt.value;
+          li.className =
+            "mb-1 last:mb-0 cursor-pointer select-none rounded-xl px-3 py-2 text-sm transition " +
+            (isActive
+              ? "bg-white/15 text-white"
+              : "text-white/85 hover:bg-white/10 hover:text-white");
+
+          li.textContent = opt.textContent;
+          li.addEventListener("click", () => setValue(opt.value));
+          list.appendChild(li);
+        });
+      };
+
+      // initial
+      label.textContent = nativeSelect.options[nativeSelect.selectedIndex]?.textContent || "";
+      renderOptions("");
+
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        toggle();
+      });
+
+      if (searchable && search) {
+        search.addEventListener("input", (e) => renderOptions(e.target.value));
+        search.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!wrapper.contains(e.target)) close();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+      });
+
+      // keep UI in sync if something changes native select programmatically
+      nativeSelect.addEventListener("change", () => {
+        label.textContent = nativeSelect.options[nativeSelect.selectedIndex]?.textContent || "";
+        renderOptions(searchable && search ? search.value : "");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const nativeCategory = document.getElementById("category-select");
+      const nativeType = document.getElementById("type-select");
+
+      const chapterUI = document.querySelector('[data-select="category"]');
+      const typeUI = document.querySelector('[data-select="type"]');
+
+      buildCustomSelect(chapterUI, nativeCategory, { searchable: true });
+      buildCustomSelect(typeUI, nativeType, { searchable: false });
+    });
+  </script>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
